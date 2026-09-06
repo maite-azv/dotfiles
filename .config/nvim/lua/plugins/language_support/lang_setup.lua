@@ -101,6 +101,8 @@ vim.list_extend(ensure_installed, {
 
   'stylua', -- Lua formatter
 
+  'codelldb', -- Rust debugger
+
   -- Other languages
   'markdownlint', -- Markdown linter
   'hadolint', -- Dockerfile linter

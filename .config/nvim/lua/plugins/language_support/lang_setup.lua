@@ -8,28 +8,6 @@ local servers = {
   clangd = {},
   basedpyright = {},
 
-  -- Special Rust config, as recommended by rust_analyzer manual
-  rust_analyzer = {
-    settings = {
-      ['rust-analyzer'] = {
-        imports = {
-          granularity = {
-            group = 'module',
-          },
-          prefix = 'self',
-        },
-        cargo = {
-          buildScripts = {
-            enable = true,
-          },
-        },
-        procMacro = {
-          enable = true,
-        },
-      },
-    },
-  },
-
   html = {
     on_init = function(client) -- Disabling formatting to delegate it to biome
       disable_lsp_formatting(client)

@@ -78,6 +78,7 @@ local plugins_to_install = {
   gh 'mason-org/mason.nvim',
   gh 'mason-org/mason-lspconfig.nvim',
   gh 'WhoIsSethDaniel/mason-tool-installer.nvim',
+  gh 'mrcjkb/rustaceanvim', -- Rust specific
 
   -- Lintting
   gh 'mfussenegger/nvim-lint',

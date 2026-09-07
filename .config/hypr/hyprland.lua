@@ -146,7 +146,7 @@ hl.config({
 		animate_mouse_windowdragging = true,
 
 		vrr = 1,
-		mouse_move_enables_dpms = true,
+		mouse_move_enables_dpms = false,
 		key_press_enables_dpms = true,
 	},
 

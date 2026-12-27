@@ -3,8 +3,10 @@ local dapui = require 'dapui'
 
 dapui.setup {}
 
--- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
-vim.keymap.set('n', '<F7>', function() require('dapui').toggle() end, { desc = 'Debug: See last session result.' })
+require('nvim-dap-virtual-text').setup {
+  only_first_definition = false,
+  show_stop_reason = true,
+}
 
 vim.keymap.set('n', '<leader>tb', function() dap.toggle_breakpoint() end, { desc = 'Debug: [T]oggle [B]reakpoint' })
 vim.keymap.set('n', '<leader>cb', function() dap.set_breakpoint(vim.fn.input 'Conditional Breakpoint: ') end, { desc = 'Debug: Set Breakpoint' })

@@ -69,6 +69,7 @@ local plugins_to_install = {
   gh 'rcarriga/nvim-dap-ui',
   gh 'nvim-neotest/nvim-nio',
   gh 'jay-babu/mason-nvim-dap.nvim',
+  gh 'theHamsta/nvim-dap-virtual-text',
 
   -- Formatting
   gh 'stevearc/conform.nvim',

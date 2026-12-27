@@ -22,7 +22,18 @@ vim.g.rustaceanvim = {
     default_settings = {
       ['rust-analyzer'] = {
         cargo = {
-          allFeatures = true,
+          allFeatures = false,
+          targetDir = true,
+          buildScripts = { enable = true }
+        },
+
+        checkOnSave = {
+          allTargets = true,
+          command = "check",
+        },
+
+        procMacro = {
+          enable = false,
         },
       },
     },

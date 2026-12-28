@@ -1,16 +1,32 @@
-vim.keymap.set('n', '<leader>tb', function() require('dap').toggle_breakpoint() end, { desc = 'Debug: [T]oggle [B]reakpoint' })
-vim.keymap.set('n', '<leader>cb', function() require('dap').set_breakpoint(vim.fn.input 'Conditional Breakpoint: ') end, { desc = 'Debug: Set Breakpoint' })
-
-vim.keymap.set('n', '<F1>', function() require('dap').step_into() end, { desc = 'Debug: Step Into' })
-vim.keymap.set('n', '<F2>', function() require('dap').step_over() end, { desc = 'Debug: Step Over' })
-vim.keymap.set('n', '<F3>', function() require('dap').step_out() end, { desc = 'Debug: Step Out' })
-vim.keymap.set('n', '<F5>', function() require('dap').continue() end, { desc = 'Debug: Start/Continue' })
-
--- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
-vim.keymap.set('n', '<F7>', function() require('dapui').toggle() end, { desc = 'Debug: See last session result.' })
-
 local dap = require 'dap'
 local dapui = require 'dapui'
+
+dapui.setup {}
+
+require('nvim-dap-virtual-text').setup {
+  only_first_definition = false,
+  show_stop_reason = true,
+}
+
+vim.keymap.set('n', '<leader>tb', function() dap.toggle_breakpoint() end, { desc = 'Debug: [T]oggle [B]reakpoint' })
+vim.keymap.set('n', '<leader>cb', function() dap.set_breakpoint(vim.fn.input 'Conditional Breakpoint: ') end, { desc = 'Debug: Set Breakpoint' })
+
+-- Eval var under cursor
+vim.keymap.set('n', '<leader>?', function() dapui.eval(nil, {enter = true}) end, { desc = 'Debug: Eval var under cursor'})
+
+vim.keymap.set('n', '<F1>', function() dap.step_into() end, { desc = 'Debug: Step Into' })
+vim.keymap.set('n', '<F2>', function() dap.step_over() end, { desc = 'Debug: Step Over' })
+vim.keymap.set('n', '<F3>', function() dap.step_out() end, { desc = 'Debug: Step Out' })
+vim.keymap.set('n', '<F5>', function() dap.continue() end, { desc = 'Debug: Start/Continue' })
+
+vim.keymap.set('n', '<leader><up>', function() dap.step_out() end, { desc = 'Debug: Step Out' })
+vim.keymap.set('n', '<leader><down>', function() dap.step_into() end, { desc = 'Debug: Step Into' })
+vim.keymap.set('n', '<leader><left>', function() dap.continue() end, { desc = 'Debug: Start/Continue' })
+vim.keymap.set('n', '<leader><right>', function() dap.step_over() end, { desc = 'Debug: Step Over' })
+
+-- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
+vim.keymap.set('n', '<F7>', function() dapui.toggle() end, { desc = 'Debug: See last session result.' })
+vim.keymap.set('n', '<leader>.', function() dapui.toggle() end, { desc = 'Debug: See last session result.' })
 
 require('mason-nvim-dap').setup {
   -- Makes a best effort to setup the various debuggers with
@@ -59,6 +75,7 @@ for type, icon in pairs(breakpoint_icons) do
   vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
 end
 
-dap.listeners.after.event_initialized['dapui_config'] = dapui.open
-dap.listeners.before.event_terminated['dapui_config'] = dapui.close
-dap.listeners.before.event_exited['dapui_config'] = dapui.close
+dap.listeners.after.attach.dapui_config = function() dapui.open() end
+dap.listeners.after.launch.dapui_config = function() dapui.open() end
+dap.listeners.before.event_terminated.dapui_config = function() dapui.close() end
+dap.listeners.before.event_exited.dapui_config = function() dapui.close() end

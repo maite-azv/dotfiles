@@ -31,8 +31,8 @@ require('blink.cmp').setup {
       window = { border = 'rounded' },
       auto_show = true,
       -- Add small delays to prevent documentation window flickering
-      auto_show_delay_ms = 270,
-      update_delay_ms = 120,
+      auto_show_delay_ms = 250,
+      update_delay_ms = 250,
     },
 
     ghost_text = {

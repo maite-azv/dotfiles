@@ -69,6 +69,7 @@ local plugins_to_install = {
   gh 'rcarriga/nvim-dap-ui',
   gh 'nvim-neotest/nvim-nio',
   gh 'jay-babu/mason-nvim-dap.nvim',
+  gh 'theHamsta/nvim-dap-virtual-text',
 
   -- Formatting
   gh 'stevearc/conform.nvim',
@@ -78,6 +79,7 @@ local plugins_to_install = {
   gh 'mason-org/mason.nvim',
   gh 'mason-org/mason-lspconfig.nvim',
   gh 'WhoIsSethDaniel/mason-tool-installer.nvim',
+  gh 'mrcjkb/rustaceanvim', -- Rust specific
 
   -- Lintting
   gh 'mfussenegger/nvim-lint',

@@ -205,3 +205,15 @@ export AMD_DRIVERS=(
   libva-mesa-driver
   mesa-vdpau
 )
+
+export VIRTUALIZATION_PACKAGES=(
+  libvirt
+  qemu-full
+  virt-manager
+  dnsmasq
+  dmidecode
+  ovmf
+  edk2-ovmf
+  iptables-nft
+  swtpm
+)

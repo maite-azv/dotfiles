@@ -14,6 +14,7 @@ SKIP_DOWNLOADS=false
 SKIP_AUR=false
 SKIP_GPU=false
 SKIP_GPU_DRIVERS=false
+VM_FEATURES=false
 
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 export BACKUP_DIR="$HOME/.rice_backup_$TIMESTAMP"
@@ -52,6 +53,7 @@ and symlinking the repo's configurations to your system.
 
 Options:
   -d, --dry-run           Print commands but do not execute them (test mode)
+
   --no-kvantum            Skip Kvantum configuration
   --no-fastfetch          Skip Fastfetch configuration
   --no-hyprland           Skip Hyprland configuration
@@ -73,7 +75,13 @@ Options:
   --no-bat                Skip Bat configuration
   --no-cava               Skip Cava configuration
   --no-yazi               Skip Yazi configuration
+
   --replace-dm            Replace the previous login manager if there is other than Greetd active
+
+  --vm-management         Set up Virtual Machines management tools (powered by KVM, QEMU and libvirt) by downloading required packages
+                          and enabling daemons.
+                          * This flag can only affect machines that support virtualization.
+                          * It only performs basic configurations, further details and configs are up to you.
 
   -h, --help              Display this help and exit
 
@@ -182,6 +190,10 @@ parse_cli_args() {
       REPLACE_DM=true
       shift
       ;;
+    "--vm-management")
+      VM_FEATURES=true
+      shift
+      ;;
     "--help" | "-h")
       help_menu
       exit 0
@@ -250,6 +262,10 @@ fi
 
 if $LOGIN_MANAGER; then
   configure_login_manager "$REPLACE_DM"
+fi
+
+if $VM_FEATURES; then
+  setup_vm_environment
 fi
 
 success "Script executed successfully!" "Reboot your PC and enjoy your Arch Linux with Hyprland!"

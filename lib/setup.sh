@@ -237,3 +237,48 @@ customize_icons() {
     dry_run warn "Package papirus-folders not founded. Verify the installation."
   fi
 }
+
+#######
+# Performs a (basic) set up of the environment to create and manage VMs.
+#
+# This function doesn't configures bridge networks for example. Its scope is limited to configure
+# the machine in a way that it can be used to instantiate VMs after a reboot, but more specific
+# configurations are up to the user.
+#
+# Requires:
+#   Active sudo privileges. The caller must ensure the user is already authenticated
+#   (e.g., by running `sudo -v` beforehand) as this function does not prompt for a password.
+#
+# Returns:
+#   1 - If sudo privileges are missing/expired.
+#   3 - If the hardware doesn't supports virtualization.
+#######
+setup_vm_environment() {
+  if ! sudo -n true 2>/dev/null; then
+    return 1
+  fi
+
+  dry_run "$(lscpu | grep -E -q "vmx|svm|VT-x|AMD-V")"
+
+  if ! $?; then
+    dry_run warn "Your hardware doesn't support virtualization." "Related packages won't be installed."
+    return 3
+  fi
+
+  dry_run info "Installing virtualization packages..."
+  dry_run sudo pacman -Syu --needed --noconfirm "${VIRTUALIZATION_PACKAGES[@]}"
+  dry_run success "Pacman packages installed"
+
+  dry_run info "Adding your user in libvirt and kvm groups"
+  dry_run sudo usermod -aG libvirt,kvm "$USER"
+
+  dry_run info "Enabling required daemons"
+  dry_run sudo systemctl enable virtqemud.socket virtnetworkd.socket virtstoraged.socket virtnodedevd.socket
+
+  dry_run info "Starting virsh's default network"
+  dry_run sudo virsh net-start default
+  dry_run sudo virsh net-autostart default
+
+  dry_run success "VM environment basic configuration completed!" \
+    "Remember to restart your PC to apply groups and daemons change"
+}
